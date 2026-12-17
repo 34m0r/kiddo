@@ -1,0 +1,19 @@
+[package]
+name = "teen-policy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+# stellar-accounts 0.8 is built on soroban-sdk 28; keep them in step.
+soroban-sdk = "28.0.0"
+stellar-accounts = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { version = "28.0.0", features = ["testutils"] }
