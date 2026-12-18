@@ -16,8 +16,9 @@
     "test": "pnpm -r test && cargo test",
     "typecheck": "pnpm -r typecheck",
     "dev": "pnpm --parallel --filter ./apps/* dev",
-    "demo": "pnpm --filter @kiddo/sdk build && pnpm dev",
-    "e2e": "node e2e/flow.mjs"
+    "demo": "pnpm env:testnet && pnpm --filter @kiddo/sdk build && pnpm dev",
+    "e2e": "node e2e/flow.mjs",
+    "env:testnet": "node -e \"const f=require('fs');if(!f.existsSync('.env.local')){f.copyFileSync('.env.testnet','.env.local');console.log('Using the shared testnet deployment (.env.testnet)')}\""
   },
   "devDependencies": {
     "playwright": "1.63.0"

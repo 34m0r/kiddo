@@ -64,7 +64,7 @@ pnpm install
 pnpm contracts:test
 pnpm contracts:build
 
-# Deploy to testnet (creates funded testnet keys, writes .env.local)
+# Optional: deploy your own copy (otherwise the demo uses the shared one in .env.testnet)
 pnpm deploy:testnet
 
 # Start the parent/teen app (http://localhost:5173) and the sample shop (http://localhost:5174)
