@@ -74,11 +74,16 @@ pnpm demo
 
 | Contract | ID |
 | --- | --- |
-| allowance | _not deployed yet_ |
-| teen-policy | _not deployed yet_ |
-| demo token (EURK) | _not deployed yet_ |
+| allowance | [`CDSTM5DNSEL5J4JX5EI3SLKPUFZWORSTACKTXMRBWUZPG4HXIOVAJJKE`](https://stellar.expert/explorer/testnet/contract/CDSTM5DNSEL5J4JX5EI3SLKPUFZWORSTACKTXMRBWUZPG4HXIOVAJJKE) |
+| teen-policy | [`CCJMVY7FOHY6PRRX6JWB7GSXYE6FX3E5OFONIRKARQCU4L4FF2ALURKP`](https://stellar.expert/explorer/testnet/contract/CCJMVY7FOHY6PRRX6JWB7GSXYE6FX3E5OFONIRKARQCU4L4FF2ALURKP) |
+| demo token (EURK) | [`CDKUIZQJIAMPSKP7ZBFFH2XKIIANCC3APOWROVFLK4QZAXAAEK3WNJEC`](https://stellar.expert/explorer/testnet/contract/CDKUIZQJIAMPSKP7ZBFFH2XKIIANCC3APOWROVFLK4QZAXAAEK3WNJEC) |
 
-Transaction hashes for each demo step will be listed here.
+Transactions so far (full list in [deployments/testnet.json](deployments/testnet.json)):
+
+| Step | Transaction |
+| --- | --- |
+| Create a weekly plan (5 EURK/week) | [`aaf7d750…`](https://stellar.expert/explorer/testnet/tx/aaf7d750a56a2050031037c75223780ad133b807c23aaf5df761354ac3a8ac83) |
+| Parent funds the plan (20 EURK) | [`a38bdbd7…`](https://stellar.expert/explorer/testnet/tx/a38bdbd72f265c17ecaac5a70c9bf53c84a6758e1b91b113061870b6aa8f7a06) |
 
 ## What works today
 
@@ -91,7 +96,7 @@ Transaction hashes for each demo step will be listed here.
 | Scan-to-pay | Payment links encode/decode; QR scanning and sending not started |
 | Parent approvals | Not started |
 | Bank top-up (SEP-24) | `stellar.toml` reader only |
-| Testnet deployment | Script written, not run yet |
+| Testnet deployment | Both contracts and the demo token deployed; allowance create and fund tried on testnet |
 
 **Mocked or limited, by design:** a demo token (EURK) stands in for EURC on testnet; the shop is a sample page, not a real merchant network; the SDF test anchor stands in for a real bank on-ramp. Smart Account Kit is unaudited, so Kiddo is testnet-only.
 
