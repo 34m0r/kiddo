@@ -5,7 +5,9 @@
   "description": "Pocket money wallet for teens on Stellar",
   "license": "Apache-2.0",
   "packageManager": "pnpm@10.0.0",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "contracts:build": "stellar contract build",
     "contracts:test": "cargo test",
@@ -14,6 +16,10 @@
     "test": "pnpm -r test && cargo test",
     "typecheck": "pnpm -r typecheck",
     "dev": "pnpm --parallel --filter ./apps/* dev",
-    "demo": "pnpm --filter @kiddo/sdk build && pnpm dev"
+    "demo": "pnpm --filter @kiddo/sdk build && pnpm dev",
+    "e2e": "node e2e/flow.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }

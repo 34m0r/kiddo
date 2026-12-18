@@ -1,15 +1,13 @@
-:root { font-family: system-ui, sans-serif; color: #1d1d1f; background: #f6f7fb; }
-body { margin: 0; }
-main { max-width: 440px; margin: 0 auto; padding: 24px 16px 64px; }
-h1 { font-size: 24px; margin: 0 0 4px; }
-.muted { color: #6b6f7b; }
-.card { background: #fff; border-radius: 16px; padding: 16px; margin: 12px 0; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-button { font: inherit; border: 0; border-radius: 12px; padding: 12px 16px; background: #3b5bdb; color: #fff; cursor: pointer; width: 100%; }
-button.secondary { background: #e7eaf6; color: #1d1d1f; }
-button:disabled { opacity: .5; cursor: default; }
-label { display: block; margin: 8px 0 4px; font-size: 14px; }
-input { font: inherit; width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 1px solid #d5d8e3; }
-.balance { font-size: 40px; font-weight: 700; }
-.todo { border-left: 3px solid #f59f00; padding-left: 10px; font-size: 14px; color: #6b6f7b; }
-nav { display: flex; gap: 8px; margin-bottom: 16px; }
-nav button { width: auto; }
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --color-paper: #fafaf9;
+  --color-ink: #0c0c0c;
+  --color-muted: #75716c;
+  --color-line: #e8e6e3;
+}
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }

@@ -11,6 +11,8 @@
   "shop": "GDGLISVIZZ6FQDT6SX2N6SJWB4ZUEOIPUNREW5UCZVXSGHJP4W5LRMLA",
   "transactions": {
     "allowance_create_plan": "aaf7d750a56a2050031037c75223780ad133b807c23aaf5df761354ac3a8ac83",
-    "allowance_fund": "a38bdbd72f265c17ecaac5a70c9bf53c84a6758e1b91b113061870b6aa8f7a06"
-  }
+    "allowance_fund": "a38bdbd72f265c17ecaac5a70c9bf53c84a6758e1b91b113061870b6aa8f7a06",
+    "faucet_set_token_admin": "a14a1b03c92f55b8d20e79f351f425715d608ab4650981aed61e003c48e5ca68"
+  },
+  "faucet": "CAR35NYH62PWFVHS63VXTRD2UAWOUQLNIU24XGJXA34LM5O5D63XAMFQ"
 }

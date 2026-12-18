@@ -10,6 +10,8 @@ export interface KiddoConfig {
   relayerUrl?: string;
   allowanceContract: string;
   teenPolicyContract: string;
+  faucetContract?: string;
+  shopAddress?: string;
   tokenContract: string;
   tokenCode: string;
   anchorDomain: string;
@@ -32,6 +34,8 @@ export function configFromEnv(env: Env): KiddoConfig {
     relayerUrl: env.VITE_RELAYER_URL || undefined,
     allowanceContract: required(env, "VITE_ALLOWANCE_CONTRACT"),
     teenPolicyContract: required(env, "VITE_TEEN_POLICY_CONTRACT"),
+    faucetContract: env.VITE_FAUCET_CONTRACT || undefined,
+    shopAddress: env.VITE_SHOP_ADDRESS || undefined,
     tokenContract: required(env, "VITE_TOKEN_CONTRACT"),
     tokenCode: env.VITE_TOKEN_CODE || "EURK",
     anchorDomain: env.VITE_ANCHOR_DOMAIN || "testanchor.stellar.org",

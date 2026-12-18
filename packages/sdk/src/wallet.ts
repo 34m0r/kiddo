@@ -5,8 +5,14 @@ import type { KiddoConfig } from "./config.js";
  * One Smart Account Kit instance per app. Passkeys are stored by the browser;
  * the kit keeps only credential ids and contract ids in local storage.
  */
-export function createKit(config: KiddoConfig, storagePrefix = "kiddo"): SmartAccountKit {
+export function createKit(
+  config: KiddoConfig,
+  storagePrefix = "kiddo",
+  feePayerSecret?: string,
+): SmartAccountKit {
   return new SmartAccountKit({
+    // Without a relayer, a fee-paying key submits and deploys (see feePayer.ts).
+    deployerSecret: config.relayerUrl ? undefined : feePayerSecret,
     rpcUrl: config.rpcUrl,
     networkPassphrase: config.networkPassphrase,
     accountWasmHash: config.accountWasmHash,
@@ -27,6 +33,9 @@ export async function createPasskeyWallet(
   userName: string,
 ): Promise<NewWallet> {
   const result = await kit.createWallet("Kiddo", userName, { autoSubmit: true });
+  if (result.submitResult && !result.submitResult.success) {
+    throw new Error(`Wallet deployment failed: ${String(result.submitResult.error ?? "unknown error")}`);
+  }
   return { contractId: result.contractId, credentialId: result.credentialId };
 }
 
@@ -47,3 +56,4 @@ export async function reconnect(kit: SmartAccountKit): Promise<string | undefine
 export async function installTeenRules(): Promise<never> {
   throw new Error("installTeenRules is not implemented yet (planned for Dec 21).");
 }
+export type { SmartAccountKit } from "smart-account-kit";

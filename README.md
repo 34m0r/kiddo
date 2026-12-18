@@ -4,7 +4,7 @@
 
 Built for [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail) (Dec 2026).
 
-> **Status: work in progress.** This is the project skeleton. The contracts are written and tested; the apps are wired to the SDK but most flows are still stubs. See [What works today](#what-works-today) for the honest list.
+> **Status: work in progress.** The core money flow works end to end on testnet (passkey wallets, demo top-up, weekly plan, sending, paying a shop). Spending rules are not yet attached to the teen's wallet. See [What works today](#what-works-today) for the honest list.
 
 ## Who it's for
 
@@ -19,7 +19,7 @@ Built for [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hac
    - **Teen + parent:** anything the policy refuses can still go through if the parent co-signs with their own passkey.
 2. The **allowance** contract pays weekly pocket money. The teen claims what has accrued; there is no server or cron job.
 3. Family tops up through a **SEP-24 anchor**: they pay by bank transfer and the anchor delivers EURC or USDC to the teen's wallet.
-4. Fees are sponsored through the OpenZeppelin Relayer, so nobody needs XLM.
+4. Nobody needs XLM. In production, fees go through a fee relayer (OpenZeppelin Relayer). The shared SDF testnet relayer only accepts its own demo sites, so on testnet the app creates a throwaway fee-paying key per browser and funds it from Friendbot.
 
 See [docs/architecture.md](docs/architecture.md) for the details.
 
@@ -40,13 +40,16 @@ See [docs/architecture.md](docs/architecture.md) for the details.
 contracts/
   allowance/      weekly pocket money: parent funds, teen claims per period
   teen-policy/    smart-account policy: per-payment cap, period cap, blocked merchants
+  faucet/         testnet only: mints demo EURK, stands in for a bank top-up
 packages/
   sdk/            config, Smart Account Kit helpers, contract readers, payment links, anchor helpers
 apps/
   web/            parent and teen views (mobile-first)
   shop/           sample merchant page that shows a payment QR code
 scripts/
-  deploy-testnet.sh   deploys contracts + demo token, writes .env.local
+  deploy-testnet.sh   deploys contracts + demo token + faucet, writes .env.local
+e2e/
+  flow.mjs            full demo in headless Chrome with a virtual passkey
 ```
 
 ## How to run
@@ -68,6 +71,10 @@ pnpm deploy:testnet
 pnpm demo
 ```
 
+**Try it:** open the Parent tab, create a wallet with a passkey, press *Add demo money*. Open the Teen tab (same browser works: each role keeps its own wallet), create the teen wallet, copy its address into the parent's *Your teen* card. Create a weekly plan, send some money, then pay the sample shop from the teen tab by pasting the shop's payment link or scanning its QR code.
+
+**Automated run:** `CHROME_PATH=/path/to/chrome SHOP=<shop address from .env.local> pnpm e2e` drives the whole flow above on testnet with a virtual passkey and saves screenshots to `e2e/shots/`.
+
 **Environment variables:** all are public and listed in [.env.example](.env.example). `pnpm deploy:testnet` writes `.env.local` with the contract IDs. No secrets are needed: testnet keys live in the Stellar CLI's own key store, never in this repo.
 
 ## Testnet deployment
@@ -76,6 +83,7 @@ pnpm demo
 | --- | --- |
 | allowance | [`CDSTM5DNSEL5J4JX5EI3SLKPUFZWORSTACKTXMRBWUZPG4HXIOVAJJKE`](https://stellar.expert/explorer/testnet/contract/CDSTM5DNSEL5J4JX5EI3SLKPUFZWORSTACKTXMRBWUZPG4HXIOVAJJKE) |
 | teen-policy | [`CCJMVY7FOHY6PRRX6JWB7GSXYE6FX3E5OFONIRKARQCU4L4FF2ALURKP`](https://stellar.expert/explorer/testnet/contract/CCJMVY7FOHY6PRRX6JWB7GSXYE6FX3E5OFONIRKARQCU4L4FF2ALURKP) |
+| demo faucet | [`CAR35NYH62PWFVHS63VXTRD2UAWOUQLNIU24XGJXA34LM5O5D63XAMFQ`](https://stellar.expert/explorer/testnet/contract/CAR35NYH62PWFVHS63VXTRD2UAWOUQLNIU24XGJXA34LM5O5D63XAMFQ) |
 | demo token (EURK) | [`CDKUIZQJIAMPSKP7ZBFFH2XKIIANCC3APOWROVFLK4QZAXAAEK3WNJEC`](https://stellar.expert/explorer/testnet/contract/CDKUIZQJIAMPSKP7ZBFFH2XKIIANCC3APOWROVFLK4QZAXAAEK3WNJEC) |
 
 Transactions so far (full list in [deployments/testnet.json](deployments/testnet.json)):
@@ -89,16 +97,20 @@ Transactions so far (full list in [deployments/testnet.json](deployments/testnet
 
 | Part | State |
 | --- | --- |
-| `teen-policy` contract | Written, 8 unit tests passing |
-| `allowance` contract | Written, 8 unit tests passing |
-| Passkey wallet creation | Wired to Smart Account Kit, not yet tried on testnet |
-| Installing the two teen rules | Not started (`installTeenRules` stub) |
-| Scan-to-pay | Payment links encode/decode; QR scanning and sending not started |
-| Parent approvals | Not started |
-| Bank top-up (SEP-24) | `stellar.toml` reader only |
-| Testnet deployment | Both contracts and the demo token deployed; allowance create and fund tried on testnet |
+| `teen-policy` contract | Written, 8 unit tests, deployed. **Not yet attached** to teen wallets |
+| `allowance` contract | Written, 8 unit tests, deployed, used by the app |
+| `faucet` contract | Written, 1 unit test, deployed, admin of the demo token |
+| Passkey wallets (parent and teen) | Working on testnet |
+| Demo top-up | Working (faucet) |
+| Weekly plan: create, fund | Working |
+| Teen claims pocket money | Working once a week has passed (contract tested with time travel) |
+| Parent sends money now | Working |
+| Teen pays the shop | Working (paste link; QR scanning needs a browser with BarcodeDetector) |
+| Activity and spending chart | Working, from RPC events (about 6 days of history) |
+| Parent co-sign for refused payments | Not started |
+| Bank top-up (SEP-24) | Not started (`stellar.toml` reader only) |
 
-**Mocked or limited, by design:** a demo token (EURK) stands in for EURC on testnet; the shop is a sample page, not a real merchant network; the SDF test anchor stands in for a real bank on-ramp. Smart Account Kit is unaudited, so Kiddo is testnet-only.
+**Mocked or limited, by design:** a demo token (EURK) and a faucet stand in for EURC and a bank top-up on testnet; the rules shown on the parent dashboard are not enforced yet; the shop is a sample page, not a real merchant network; the SDF test anchor stands in for a real bank on-ramp. Smart Account Kit is unaudited, so Kiddo is testnet-only.
 
 ## License
 

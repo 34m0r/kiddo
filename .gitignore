@@ -7,3 +7,4 @@ target/
 .DS_Store
 .stellar/
 test_snapshots/
+e2e/shots/
